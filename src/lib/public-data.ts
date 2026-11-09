@@ -25,54 +25,54 @@ function mapDbArticleToDemo(a: any): DemoArticle {
   const authors =
     a.authors && a.authors.length > 0
       ? a.authors.map((auth: any) => {
-          const rawName =
-            auth.name || `${auth.firstName || ""} ${auth.lastName || ""}`.trim();
-          const cleanName = stripAcademicTitle(rawName);
-          const rawFirst =
-            auth.firstName || rawName.split(" ")[0] || "";
-          const rawLast =
-            auth.lastName ||
-            rawName.split(" ").slice(1).join(" ") ||
-            rawName;
-          return {
-            id: auth.id,
-            name: cleanName,
-            firstName: stripAcademicTitle(rawFirst),
-            lastName: stripAcademicTitle(rawLast),
-            affiliation: auth.affiliation || "",
-            orcid: auth.orcid || undefined,
-            isCorresponding: auth.isCorresponding ?? false,
-            order: auth.order ?? 0,
-          };
-        })
+        const rawName =
+          auth.name || `${auth.firstName || ""} ${auth.lastName || ""}`.trim();
+        const cleanName = stripAcademicTitle(rawName);
+        const rawFirst =
+          auth.firstName || rawName.split(" ")[0] || "";
+        const rawLast =
+          auth.lastName ||
+          rawName.split(" ").slice(1).join(" ") ||
+          rawName;
+        return {
+          id: auth.id,
+          name: cleanName,
+          firstName: stripAcademicTitle(rawFirst),
+          lastName: stripAcademicTitle(rawLast),
+          affiliation: auth.affiliation || "",
+          orcid: auth.orcid || undefined,
+          isCorresponding: auth.isCorresponding ?? false,
+          order: auth.order ?? 0,
+        };
+      })
       : [
-          {
-            id: "author-default",
-            name: "Contributing Author",
-            firstName: "Contributing",
-            lastName: "Author",
-            affiliation: "University of Lagos",
-            isCorresponding: true,
-            order: 0,
-          },
-        ];
+        {
+          id: "author-default",
+          name: "Contributing Author",
+          firstName: "Contributing",
+          lastName: "Author",
+          affiliation: "University of Lagos",
+          isCorresponding: true,
+          order: 0,
+        },
+      ];
 
   const keywords =
     a.keywords && a.keywords.length > 0
       ? a.keywords.map((k: any) => ({
-          id: k.keyword?.slug || k.id || "kw",
-          label: k.keyword?.label || k.label || "",
-          slug: k.keyword?.slug || k.slug || "",
-        }))
+        id: k.keyword?.slug || k.id || "kw",
+        label: k.keyword?.label || k.label || "",
+        slug: k.keyword?.slug || k.slug || "",
+      }))
       : (a.submission?.keywordsCsv || "")
-          .split(",")
-          .map((k: string) => k.trim())
-          .filter(Boolean)
-          .map((label: string) => ({
-            id: label.toLowerCase().replace(/\s+/g, "-"),
-            label,
-            slug: label.toLowerCase().replace(/\s+/g, "-"),
-          }));
+        .split(",")
+        .map((k: string) => k.trim())
+        .filter(Boolean)
+        .map((label: string) => ({
+          id: label.toLowerCase().replace(/\s+/g, "-"),
+          label,
+          slug: label.toLowerCase().replace(/\s+/g, "-"),
+        }));
 
   // Preserve full article text, figures, tables, and references from seed manuscripts
   const demoCounterpart = getArticleBySlug(a.slug);
@@ -97,7 +97,7 @@ function mapDbArticleToDemo(a: any): DemoArticle {
     publishedOnline: a.publishedOnline || demoCounterpart?.publishedOnline || new Date(),
     doi: resolvedDoi,
     status: "PUBLISHED",
-    orderInIssue: 1,
+    orderInIssue: a.orderInIssue ?? demoCounterpart?.orderInIssue ?? 0,
     issueId: a.issueId,
     volumeNumber: volNum,
     issueNumber: issueNum,
@@ -141,7 +141,7 @@ export async function getLiveLatestArticles(limit = 10): Promise<DemoArticle[]> 
         keywords: { include: { keyword: true } },
         submission: { select: { keywordsCsv: true } },
       },
-      orderBy: { publishedOnline: "desc" },
+      orderBy: [{ firstPage: "asc" }, { orderInIssue: "asc" }],
       take: limit,
     });
 
@@ -170,7 +170,7 @@ export async function getLiveCurrentIssue(): Promise<DemoIssue | undefined> {
             keywords: { include: { keyword: true } },
             submission: { select: { keywordsCsv: true } },
           },
-          orderBy: { publishedOnline: "desc" },
+          orderBy: [{ firstPage: "asc" }, { orderInIssue: "asc" }],
         },
       },
     });
@@ -189,7 +189,7 @@ export async function getLiveCurrentIssue(): Promise<DemoIssue | undefined> {
               keywords: { include: { keyword: true } },
               submission: { select: { keywordsCsv: true } },
             },
-            orderBy: { publishedOnline: "desc" },
+            orderBy: [{ firstPage: "asc" }, { orderInIssue: "asc" }],
           },
         },
       });
@@ -244,7 +244,7 @@ export async function getLiveIssue(
             keywords: { include: { keyword: true } },
             submission: { select: { keywordsCsv: true } },
           },
-          orderBy: { publishedOnline: "desc" },
+          orderBy: [{ firstPage: "asc" }, { orderInIssue: "asc" }],
         },
       },
     });
@@ -347,7 +347,7 @@ export async function searchLiveArticles(query: string): Promise<DemoArticle[]> 
         keywords: { include: { keyword: true } },
         submission: { select: { keywordsCsv: true } },
       },
-      orderBy: { publishedOnline: "desc" },
+      orderBy: [{ firstPage: "asc" }, { orderInIssue: "asc" }],
     });
 
     for (const a of dbArticles) {

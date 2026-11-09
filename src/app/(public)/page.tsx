@@ -38,7 +38,9 @@ function toListItem(a: DemoArticle): ArticleListItemData {
 
 export default async function HomePage() {
   const currentIssue = (await getLiveCurrentIssue()) ?? getCurrentIssue();
-  const latestArticles = await getLiveLatestArticles(10);
+  const latestArticles = currentIssue?.articles?.length
+    ? currentIssue.articles
+    : await getLiveLatestArticles(10);
   let announcements = DEMO_ANNOUNCEMENTS.slice(0, 3);
   try {
     const fromDb = await db.announcement.findMany({

@@ -161,7 +161,7 @@ export async function searchArticles(
     db.article.findMany({
       where,
       select: { id: true },
-      orderBy: { publishedOnline: "desc" },
+      orderBy: [{ firstPage: "asc" }, { orderInIssue: "asc" }],
     }),
     db.article.count({ where }),
   ]);

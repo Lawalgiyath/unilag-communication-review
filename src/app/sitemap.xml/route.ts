@@ -10,7 +10,7 @@ export async function GET() {
     db.article.findMany({
       where: { status: "PUBLISHED" },
       select: { slug: true, updatedAt: true },
-      orderBy: { publishedOnline: "desc" },
+      orderBy: [{ firstPage: "asc" }, { orderInIssue: "asc" }],
     }),
     db.page.findMany({ select: { slug: true, updatedAt: true } }),
   ]);

@@ -8,7 +8,7 @@ export async function GET() {
 
   const articles = await db.article.findMany({
     where: { status: "PUBLISHED" },
-    orderBy: { publishedOnline: "desc" },
+    orderBy: [{ firstPage: "asc" }, { orderInIssue: "asc" }],
     take: 20,
     include: {
       authors: { orderBy: { order: "asc" } },

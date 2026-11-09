@@ -220,7 +220,7 @@ export function getCurrentIssue(): DemoIssue {
 
 export function getLatestArticles(n = 6): DemoArticle[] {
   return [...DEMO_ARTICLES]
-    .sort((a, b) => b.publishedOnline.getTime() - a.publishedOnline.getTime())
+    .sort((a, b) => (a.firstPage ?? 0) - (b.firstPage ?? 0))
     .slice(0, n);
 }
 
