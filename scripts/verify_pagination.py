@@ -3,7 +3,7 @@ import os, pypdf, json
 with open('data/real-articles.json', 'r', encoding='utf-8') as f:
     articles = json.load(f)
 
-print('=== Verifying All 10 Article PDFs ===')
+print(f'=== Verifying All {len(articles)} Article PDFs ===')
 all_ok = True
 expected_start = 1
 

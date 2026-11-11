@@ -71,7 +71,7 @@ async function main() {
     console.log(`  -> Saved ${pdfPath} (${(pdfBytes.length / 1024).toFixed(1)} KB)`);
   }
 
-  console.log("All 10 article PDFs successfully regenerated!");
+  console.log(`All ${REAL_ARTICLES.length} article PDFs successfully regenerated!`);
 }
 
 main().catch((err) => {
