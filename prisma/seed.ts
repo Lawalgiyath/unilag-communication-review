@@ -268,7 +268,7 @@ const ANNOUNCEMENTS = [
     publishedAt: new Date("2026-10-22"),
     body: `The Faculty of Communication and Media Studies, University of Lagos, is proud to announce the publication of **Volume 9, Number 2 (2026)** — our Special Issue titled **Platforms, Power, and Polls: Perspectives Ahead of Nigeria’s 2027 General Elections**.
 
-Guest Edited by **Dr. Ebenezer Adebisi Olawuyi** (Department of Communication and Language Arts, University of Ibadan), with Editor **Dr. Unwana Samuel Akpan** (Department of Journalism, Broadcasting and Media Studies, University of Lagos) and Editor-in-Chief **Prof. Sunday Oloruntola**, this special issue features 17 peer-reviewed research articles addressing youth digital activism, electoral credibility, real-time result transmission, broadcast journalism, musical satire, and artificial intelligence in Nigerian politics.
+Guest Edited by **Dr. Ebenezer Adebisi Olawuyi** (Department of Communication and Language Arts, University of Ibadan), with Editor **Dr. Unwana Samuel Akpan** (Department of Journalism, Broadcasting and Media Studies, University of Lagos) and Editor-in-Chief **Prof. Sunday Oloruntola**, this special issue features 20 peer-reviewed research articles addressing youth digital activism, electoral credibility, real-time result transmission, broadcast journalism, musical satire, and artificial intelligence in Nigerian politics.
 
 All articles are published open access with official Zenodo DOIs and available for immediate reading and PDF download. Browse the [Current Issue](/current) to access the table of contents.`,
   },

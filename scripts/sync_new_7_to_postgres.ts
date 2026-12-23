@@ -22,7 +22,7 @@ function slugify(text: string): string {
 }
 
 async function main() {
-  console.log("Syncing all 17 articles to PostgreSQL database...");
+  console.log(`Syncing all ${REAL_ARTICLES.length} articles to PostgreSQL database...`);
 
   const issue = await db.issue.findFirst({
     where: { isCurrent: true },
@@ -41,13 +41,13 @@ async function main() {
     throw new Error("Admin or Editor user not found in PostgreSQL!");
   }
 
-  // Update announcement text to reflect 17 peer-reviewed research articles
+  // Update announcement text to reflect 20 peer-reviewed research articles
   await db.announcement.updateMany({
     where: { slug: "special-issue-vol-9-no-2-published" },
     data: {
       body: `The Faculty of Communication and Media Studies, University of Lagos, is proud to announce the publication of **Volume 9, Number 2 (2026)** — our Special Issue titled **Platforms, Power, and Polls: Perspectives Ahead of Nigeria’s 2027 General Elections**.
 
-Guest Edited by **Dr. Ebenezer Adebisi Olawuyi** (Department of Communication and Language Arts, University of Ibadan), with Editor **Dr. Unwana Samuel Akpan** (Department of Journalism, Broadcasting and Media Studies, University of Lagos) and Editor-in-Chief **Prof. Sunday Oloruntola**, this special issue features 17 peer-reviewed research articles addressing youth digital activism, electoral credibility, real-time result transmission, broadcast journalism, musical satire, and artificial intelligence in Nigerian politics.
+Guest Edited by **Dr. Ebenezer Adebisi Olawuyi** (Department of Communication and Language Arts, University of Ibadan), with Editor **Dr. Unwana Samuel Akpan** (Department of Journalism, Broadcasting and Media Studies, University of Lagos) and Editor-in-Chief **Prof. Sunday Oloruntola**, this special issue features 20 peer-reviewed research articles addressing youth digital activism, electoral credibility, real-time result transmission, broadcast journalism, musical satire, and artificial intelligence in Nigerian politics.
 
 All articles are published open access with official Zenodo DOIs and available for immediate reading and PDF download. Browse the [Current Issue](/current) to access the table of contents.`,
     },
@@ -78,7 +78,7 @@ All articles are published open access with official Zenodo DOIs and available f
           doi: art.doi,
         },
       });
-      console.log(`  [${j + 1}/17] Updated existing article: pp. ${art.firstPage}-${art.lastPage} | ${art.doi} | ${slug.slice(0, 40)}...`);
+      console.log(`  [${j + 1}/${REAL_ARTICLES.length}] Updated existing article: pp. ${art.firstPage}-${art.lastPage} | ${art.doi} | ${slug.slice(0, 40)}...`);
       continue;
     }
 
@@ -207,7 +207,7 @@ All articles are published open access with official Zenodo DOIs and available f
       });
     }
 
-    console.log(`  [${j + 1}/17] Created new article: pp. ${art.firstPage}-${art.lastPage} | ${art.doi} | ${slug.slice(0, 40)}...`);
+    console.log(`  [${j + 1}/${REAL_ARTICLES.length}] Created new article: pp. ${art.firstPage}-${art.lastPage} | ${art.doi} | ${slug.slice(0, 40)}...`);
   }
 
   console.log("\nVerifying PostgreSQL article ordering:");
@@ -231,3 +231,4 @@ main()
     process.exit(1);
   })
   .finally(() => db.$disconnect());
+
